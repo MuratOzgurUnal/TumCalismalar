@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fikir'den Kod'a - Özgür Ünal Portfolyo</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome İkonları -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Kendi Stil Dosyamız -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- tsParticles için arka plan alanı -->
+    <div id="tsparticles"></div>
+
+    <!-- YENİ: Gerçekçi Ampul -->
+    <div class="light-switch-container">
+        <svg width="80" height="120" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;">
+            <!-- Ampul Grubu -->
+            <g id="bulb" transform="translate(40, 60)">
+                <!-- Işık hüzmesi efekti (başlangıçta gizli) -->
+                <ellipse id="light-rays" cx="0" cy="0" rx="35" ry="40" fill="#ffeb3b" opacity="0" filter="blur(15px)"/>
+                
+                <!-- Ampul cam gövdesi -->
+                <defs>
+                    <radialGradient id="bulbGradient">
+                        <stop offset="0%" style="stop-color:#f5f5f5;stop-opacity:0.3" />
+                        <stop offset="70%" style="stop-color:#e0e0e0;stop-opacity:0.2" />
+                        <stop offset="100%" style="stop-color:#cccccc;stop-opacity:0.4" />
+                    </radialGradient>
+                    <filter id="glassShadow">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+                        <feOffset dx="1" dy="2" result="offsetblur"/>
+                        <feComponentTransfer>
+                            <feFuncA type="linear" slope="0.3"/>
+                        </feComponentTransfer>
+                        <feMerge>
+                            <feMergeNode/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                
+                <!-- Ana ampul gövdesi -->
+                <ellipse cx="0" cy="-5" rx="22" ry="28" fill="url(#bulbGradient)" stroke="#999" stroke-width="0.5" opacity="0.9" filter="url(#glassShadow)"/>
+                
+                <!-- İç filament -->
+                <g id="filament" opacity="0.7">
+                    <path d="M-8,-15 Q-4,-10 0,-15 Q4,-10 8,-15" stroke="#666" stroke-width="0.8" fill="none"/>
+                    <path d="M-6,-8 Q-3,-3 0,-8 Q3,-3 6,-8" stroke="#666" stroke-width="0.8" fill="none"/>
+                    <line x1="0" y1="-15" x2="0" y2="8" stroke="#666" stroke-width="0.5"/>
+                    <line x1="-8" y1="-15" x2="-6" y2="8" stroke="#666" stroke-width="0.5"/>
+                    <line x1="8" y1="-15" x2="6" y2="8" stroke="#666" stroke-width="0.5"/>
+                </g>
+                
+                <!-- Işık efekti (yanan ampul için) -->
+                <ellipse id="bulb-glow" cx="0" cy="-5" rx="20" ry="26" fill="#ffeb3b" opacity="0"/>
+                
+                <!-- Metal duy kısmı -->
+                <rect x="-9" y="18" width="18" height="3" fill="#8b8b8b"/>
+                <rect x="-9" y="21" width="18" height="3" fill="#7a7a7a"/>
+                <rect x="-9" y="24" width="18" height="3" fill="#8b8b8b"/>
+                <rect x="-7" y="27" width="14" height="8" fill="#6e6e6e"/>
+                <!-- Duy vidalı çizgileri -->
+                <line x1="-7" y1="29" x2="7" y2="29" stroke="#5a5a5a" stroke-width="0.5"/>
+                <line x1="-7" y1="31" x2="7" y2="31" stroke="#5a5a5a" stroke-width="0.5"/>
+                <line x1="-7" y1="33" x2="7" y2="33" stroke="#5a5a5a" stroke-width="0.5"/>
+                
+                <!-- Alt kontak noktası -->
+                <ellipse cx="0" cy="35" rx="3" ry="2" fill="#4a4a4a"/>
+                
+                <!-- Cam parlaklık efekti -->
+                <ellipse cx="-8" cy="-15" rx="5" ry="8" fill="#fff" opacity="0.3"/>
+            </g>
+            
+            <!-- Kırık parçalar (başlangıçta gizli) -->
+            <g id="shattered-pieces" opacity="0">
+                <polygon points="35,45 38,50 32,48" fill="#e0e0e0" opacity="0.7"/>
+                <polygon points="45,45 48,48 43,52" fill="#f0f0f0" opacity="0.6"/>
+                <polygon points="40,40 42,43 37,41" fill="#d0d0d0" opacity="0.8"/>
+                <polygon points="50,50 53,54 48,52" fill="#e5e5e5" opacity="0.7"/>
+                <polygon points="30,48 33,51 28,49" fill="#f5f5f5" opacity="0.6"/>
+            </g>
+        </svg>
+    </div>
+    
+    <!-- YENİ: Okçu Animasyonu -->
+    <div id="archer-container">
+        <svg width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+            <!-- Basit Okçu -->
+            <g id="archer">
+                <!-- Gövde -->
+                <ellipse cx="75" cy="100" rx="15" ry="20" fill="#8B4513"/>
+                
+                <!-- Baş -->
+                <circle cx="75" cy="70" r="10" fill="#f4c2a1"/>
+                
+                <!-- Yay tutan kol -->
+                <line x1="65" y1="90" x2="40" y2="80" stroke="#f4c2a1" stroke-width="4" stroke-linecap="round"/>
+                
+                <!-- Ok çeken kol -->
+                <line id="pulling-arm" x1="85" y1="90" x2="105" y2="85" stroke="#f4c2a1" stroke-width="4" stroke-linecap="round"/>
+                
+                <!-- Yay -->
+                <path id="bow" d="M35,70 Q45,85 35,100" stroke="#654321" stroke-width="3" fill="none"/>
+                
+                <!-- Yay ipi -->
+                <line id="bowstring" x1="35" y1="70" x2="35" y2="100" stroke="#444" stroke-width="1.5"/>
+                
+                <!-- Ok -->
+                <g id="arrow" opacity="0">
+                    <line x1="40" y1="85" x2="80" y2="85" stroke="#8B4513" stroke-width="2.5"/>
+                    <!-- Ok başı -->
+                    <polygon points="80,85 85,82 85,88" fill="#666"/>
+                    <!-- Ok tüyü -->
+                    <polygon points="40,85 35,83 35,87" fill="#ff0000"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <!-- YENİ YAPI: Ana konteyner direkt proje kartlarını içeriyor -->
+    <div class="container">
+        <main class="project-grid">
+            
+            <!-- Proje 1: SPK Podcast -->
+            <a href="https://muratozgurunal.github.io/SPK-Podcast/" target="_blank" class="project-card">
+                <div class="card-content">
+                    <i class="fas fa-podcast card-icon"></i>
+                    <h2>SPK Podcast</h2>
+                    <p>Sermaye Piyasası Kurulu duyurularını seslendiren podcast projesi.</p>
+                </div>
+            </a>
+
+            <!-- Proje 2: Hesaplama Tablosu -->
+            <a href="https://muratozgurunal.github.io/HesaplamaTablosu/" target="_blank" class="project-card">
+                <div class="card-content">
+                    <i class="fas fa-calculator card-icon"></i>
+                    <h2>Hesaplama Tablosu</h2>
+                    <p>Çeşitli finansal ve matematiksel hesaplamalar için bir araç.</p>
+                </div>
+            </a>
+            
+            <!-- Proje 3: Kasko Karşılaştırma -->
+            <a href="https://www.kaskokarsilastirma.net" target="_blank" class="project-card">
+                 <div class="card-content">
+                    <i class="fas fa-car-burst card-icon"></i>
+                    <h2>Kasko Karşılaştırma</h2>
+                    <p>Araç kasko tekliflerini ve poliçe detaylarını karşılaştıran platform.</p>
+                </div>
+            </a>
+
+            <!-- Proje 4: Zaman Yönetimi Platformu -->
+            <a href="https://muratozgurunal.github.io/ZamanYonetimiPlatformu/" target="_blank" class="project-card">
+                 <div class="card-content">
+                    <i class="fas fa-tasks card-icon"></i>
+                    <h2>Zaman Yönetimi</h2>
+                    <p>Kişisel verimliliği artırmak için geliştirilmiş bir platform.</p>
+                </div>
+            </a>
+
+            <!-- Proje 5: Konut Kredisi Hesaplama -->
+            <a href="https://muratozgurunal.github.io/KonutKredisiLTVHesaplama/" target="_blank" class="project-card">
+                 <div class="card-content">
+                    <i class="fas fa-home card-icon"></i>
+                    <h2>Konut Kredisi Hesaplama</h2>
+                    <p>Konut kredisi taksitlerini ve ödeme planını hesaplayan bir araç.</p>
+                </div>
+            </a>
+
+        </main>
+    </div>
+
+    <!-- YENİ: Hakkımda Butonu -->
+    <a href="#" id="about-button">
+        <i class="fas fa-user"></i> Hakkımda
+    </a>
+
+    <!-- YENİ: Hakkımda Modal Penceresi (Başlangıçta Gizli) -->
+    <div id="about-overlay">
+        <div class="about-modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Hakkımda</h2>
+            <p>Ben Özgür.</p>
+            <p>16 yılı aşkın süredir bankacılık sektöründe çalışıyorum. Ama sadece bir bankacı değilim, gündüzleri ekibime ve arkadaşlarıma değer katan, ilham veren, çözümler üreten bir yönetici, akşamları kod yazan, "dijital icatlar" yapan, meraklı bir geliştiriciyim.</p>
+            <p>Beni tanımlayan üç kelime?</p>
+            <ul>
+                <li>💡 <strong>Meraklı</strong> – "Bunu daha iyi nasıl yaparız?" sorusu beynimde sürekli dönüyor.</li>
+                <li>⚙️ <strong>Üretken</strong> – Fikri olan değil, o fikri hayata geçiren taraftayım.</li>
+                <li>🚀 <strong>Çözüm Odaklı</strong> – İhtimallerin sonsuz olduğu yerde, en mantıklı rotayı çizerim.</li>
+            </ul>
+            <p><strong>Peki, bu iki farklı dünya bende nasıl birleşiyor?</strong></p>
+            <p>Benim için bankacılık ve teknoloji, bir madalyonun iki yüzü. Biri "neden"i ve "ne"yi, diğeri ise "nasıl"ı sorgular. Bu iki dili de akıcı bir şekilde konuşabilmek, bana eşsiz bir süper güç kazandırıyor.</p>
+            <p><strong>Vizyonum Ne?</strong></p>
+            <p>Amacım, sadece mevcut sistemleri yönetmek değil. Finansın soğuk ve karmaşık yüzünü, teknolojiyle daha sıcak, daha akıllı ve daha insan odaklı bir hale getirmek.</p>
+            <p>Finans ve teknolojinin kesişiminde bir projeniz, bir fikriniz ya da sadece beyin fırtınası yapmak istediğiniz bir konu mu var? Birlikte "daha iyisi"ni nasıl yapacağımızı konuşmaktan büyük keyif alırım.</p>
+        </div>
+    </div>
+
+
+    <!-- Kütüphaneler ve Scriptler -->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

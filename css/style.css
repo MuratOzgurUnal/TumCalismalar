@@ -1,0 +1,379 @@
+/* --- :ROOT - RENK VE DEĞİŞKENLER --- */
+:root {
+    --bg-color: #0c0a1a;
+    --card-bg-color-hover: rgba(23, 22, 43, 0.5);
+    --border-color: rgba(255, 215, 0, 0.3);
+    --border-color-hover: rgba(255, 215, 0, 0.7);
+    --primary-text: #f0f0f0;
+    --secondary-text: #a0a0c0;
+    --accent-color: #FFD700;
+    --shadow-color: rgba(255, 215, 0, 0.25);
+}
+
+/* --- AÇIK TEMA DEĞİŞKENLERİ --- */
+body.light-theme {
+    --bg-color: #f5f5f5;
+    --card-bg-color-hover: rgba(255, 255, 255, 0.9);
+    --border-color: rgba(100, 100, 100, 0.3);
+    --border-color-hover: rgba(50, 50, 50, 0.7);
+    --primary-text: #1a1a1a;
+    --secondary-text: #4a4a4a;
+    --accent-color: #1a1a1a; /* Sarıdan siyaha değişti */
+    --shadow-color: rgba(0, 0, 0, 0.15);
+}
+
+/* --- GENEL VE BODY STİLLERİ --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--primary-text);
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Kartları dikeyde de ortalamak için */
+    min-height: 100vh;
+    padding: 2rem;
+    overflow: hidden; /* Sayfa scroll'unu engellemek için */
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* --- HAREKETLİ ARKA PLAN (tsParticles) --- */
+#tsparticles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* --- AMPUL ANİMASYONU --- */
+.light-switch-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#bulb-glow, #light-rays {
+    transition: opacity 0.3s ease;
+}
+
+body.light-theme #bulb-glow {
+    opacity: 0.8 !important;
+}
+
+body.light-theme #light-rays {
+    opacity: 0.5 !important;
+}
+
+body.light-theme #filament {
+    stroke: #ffb300 !important;
+    filter: drop-shadow(0 0 3px #ff9800);
+}
+
+/* Ampul patlama animasyonu */
+@keyframes shatter {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) rotate(var(--r));
+    }
+}
+
+#shattered-pieces polygon {
+    --tx: 0;
+    --ty: 0;
+    --r: 0deg;
+}
+
+#shattered-pieces polygon:nth-child(1) { --tx: -20px; --ty: 15px; --r: 45deg; }
+#shattered-pieces polygon:nth-child(2) { --tx: 25px; --ty: 20px; --r: -60deg; }
+#shattered-pieces polygon:nth-child(3) { --tx: -15px; --ty: -10px; --r: 120deg; }
+#shattered-pieces polygon:nth-child(4) { --tx: 30px; --ty: -5px; --r: -30deg; }
+#shattered-pieces polygon:nth-child(5) { --tx: -25px; --ty: 25px; --r: 90deg; }
+
+#shattered-pieces.explode polygon {
+    animation: shatter 0.8s ease-out forwards;
+}
+
+/* Okçu konteyneri */
+#archer-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(-200px);
+    transition: all 0.6s ease;
+}
+
+#archer-container.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Yay çekme animasyonları */
+@keyframes pullBowAnimation {
+    0% {
+        d: path("M35,70 Q45,85 35,100");
+    }
+    50% {
+        d: path("M35,70 Q55,85 35,100");
+    }
+    100% {
+        d: path("M35,70 Q45,85 35,100");
+    }
+}
+
+@keyframes pullStringAnimation {
+    0% {
+        x2: 35;
+    }
+    50% {
+        x2: 50;
+    }
+    100% {
+        x2: 35;
+    }
+}
+
+#bow.pulling {
+    animation: pullBowAnimation 1s ease-in-out;
+}
+
+#bowstring.pulling {
+    animation: pullStringAnimation 1s ease-in-out;
+}
+
+/* Ok animasyonu */
+@keyframes shootArrowSimple {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(calc(100vw - 250px), calc(-100vh + 250px)) rotate(-35deg);
+    }
+}
+
+#arrow.shoot {
+    animation: shootArrowSimple 0.8s ease-out forwards;
+}
+
+/* Okçunun nefes alma animasyonu */
+@keyframes archerBreath {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+#archer {
+    animation: archerBreath 3s ease-in-out infinite;
+}
+
+/* Ok isabet efekti */
+@keyframes hitImpact {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.light-switch-container.hit {
+    animation: hitImpact 0.2s ease-out;
+}
+
+/* --- ANA İÇERİK KONTEYNERİ --- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+    z-index: 1;
+}
+
+/* --- PROJE KARTLARI GRİD YAPISI --- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+
+/* --- TEK PROJE KARTI TASARIMI --- */
+.project-card {
+    text-decoration: none;
+    color: inherit;
+    background: transparent;
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    transition: all 0.4s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Kartların animasyon gecikmeleri */
+.project-card:nth-child(1) { animation-delay: 0.2s; }
+.project-card:nth-child(2) { animation-delay: 0.3s; }
+.project-card:nth-child(3) { animation-delay: 0.4s; }
+.project-card:nth-child(4) { animation-delay: 0.5s; }
+.project-card:nth-child(5) { animation-delay: 0.6s; }
+
+.project-card:hover {
+    background: var(--card-bg-color-hover);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 0 40px 0 var(--shadow-color);
+    border-color: var(--border-color-hover);
+}
+
+.card-icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .card-icon {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.project-card h2 {
+    font-size: 1.5rem;
+    color: var(--primary-text);
+    margin-bottom: 0.5rem;
+}
+
+.project-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--secondary-text);
+}
+
+/* --- YENİ STİLLER: Hakkımda Butonu --- */
+#about-button {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#about-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+/* --- YENİ STİLLER: Hakkımda Modal/Overlay --- */
+#about-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    
+    /* Başlangıçta gizli */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* JS ile eklenecek görünür class */
+#about-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.about-modal-content {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    padding: 3rem;
+    border-radius: 20px;
+    max-width: 800px;
+    max-height: 90vh; /* Ekranın %90'ını kaplasın */
+    overflow-y: auto; /* İçerik sığmazsa scroll çıksın */
+    position: relative;
+    text-align: left;
+    transform: scale(0.9);
+    transition: transform 0.4s ease;
+}
+
+#about-overlay.visible .about-modal-content {
+    transform: scale(1);
+}
+
+.about-modal-content h2 {
+    font-size: 2rem;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.about-modal-content p, .about-modal-content li {
+    line-height: 1.8;
+}
+
+.about-modal-content p { margin-bottom: 1.2rem; }
+.about-modal-content strong { color: var(--accent-color); }
+.about-modal-content ul { list-style: none; padding-left: 0.5rem; margin: 1.5rem 0; }
+.about-modal-content li { margin-bottom: 1rem; }
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 2rem;
+    color: var(--secondary-text);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover {
+    color: var(--primary-text);
+}
+
+/* --- ANİMASYON KEYFRAMES --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
